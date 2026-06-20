@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  This is an independent reimplementation. If you use it, please cite the
+  original paper below.
+title: "DO AS I DO (reproduction scaffold)"
+authors:
+  - name: CosmicBrain AI
+type: software
+license: MIT
+repository-code: "https://github.com/OWNER/doasido"
+references:
+  - type: article
+    title: "Do as I Do: Dexterous Manipulation Data from Everyday Human Videos"
+    authors:
+      - family-names: Paliwal
+        given-names: Bhawna
+      - family-names: Etukuru
+        given-names: Haritheja
+      - family-names: Liang
+        given-names: William
+      - family-names: Abbeel
+        given-names: Pieter
+      - family-names: Shafiullah
+        given-names: "Nur Muhammad"
+      - family-names: Malik
+        given-names: Jitendra
+    year: 2026
+    notes: "arXiv:2606.19333"
+    url: "https://arxiv.org/abs/2606.19333"

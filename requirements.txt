@@ -1,0 +1,29 @@
+# Core (required, runs the novel algorithms + tests on CPU)
+numpy>=1.24
+scipy>=1.10
+
+# Orchestration / config / IO
+pyyaml>=6.0
+imageio>=2.31
+
+# Test
+pytest>=7.0
+
+# ---------------------------------------------------------------------------
+# Foundation-model dependencies (heavy, GPU). Install only what you need; each
+# is isolated behind an adapter. Versions intentionally unpinned: track each
+# upstream repo's own install instructions. See README "Dependencies".
+# ---------------------------------------------------------------------------
+# torch (CUDA build matching your GPU)            # backbone for SAM3/SAM3D/HaWoR
+# sam3       @ git+https://github.com/facebookresearch/sam3.git
+# sam3d_objects @ git+https://github.com/facebookresearch/sam-3d-objects.git
+# moge       @ git+https://github.com/microsoft/MoGe.git
+# hawor      @ git+https://github.com/ThunderVVV/HaWoR.git
+# tapnet     @ git+https://github.com/google-deepmind/tapnet.git   # BootsTAPIR
+# geocalib
+# mujoco
+# mujoco-warp                                      # GPU-parallel retargeting sim
+# mink                                             # kinematic IK
+# coacd                                            # convex decomposition
+# viser                                            # digital-twin visualization
+# trimesh

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doasido"
+version = "0.1.0"
+description = "Reproduction scaffold for 'Do as I Do: Dexterous Manipulation Data from Everyday Human Videos'"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+io = ["imageio>=2.31"]
+
+[tool.setuptools.packages.find]
+include = ["doasido*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

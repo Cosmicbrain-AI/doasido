@@ -1,0 +1,79 @@
+# DO AS I DO default configuration.
+# Hyperparameters reproduce the paper's Table 4 where applicable.
+
+models:
+  # Fill these in after downloading weights. See README "Dependencies".
+  sam3_checkpoint: /weights/sam3/sam3.pt
+  moge_checkpoint: Ruicheng/moge-2-vitl          # HF hub id, auto-downloads
+  hawor_checkpoint: /weights/hawor/
+  sam3d_checkpoint: /weights/sam3d/
+  bootstapir_checkpoint: /weights/bootstapir/bootstapir_checkpoint.pt
+  robot_mjcf: assets/sharpa_ur3e_bimanual.xml    # supply your own MJCF
+
+reconstruction:
+  object_concept: object            # SAM 3 text concept for the manipulated object
+  anchor_frame: 0                   # frame whose SAM 3D shape is frozen
+  fps: 30.0
+  tracker:
+    num_euler_steps: 25             # T
+    num_candidates: 25              # N
+    shape_guidance: 0.95            # a_s, fixed for rigid objects (paper: [0.9, 1.0])
+  selection:
+    w_t: 1.0                        # SE(3) distance translation weight (Eq. 3)
+    w_r: 0.3                        # SE(3) distance rotation weight
+    cluster_eps: 0.15
+    min_cluster_size: 3
+  guidance:
+    num_points: 20                  # points tracked inside the object mask
+    alpha_max: 0.7                  # alpha_p(k) = max(0.1, 0.7 - 0.09 |dtheta|)
+    alpha_slope: 0.09
+    alpha_floor: 0.1
+
+retargeting:
+  n_hand_dof: 22                    # Sharpa Wave hand
+  success_pos_thresh: 0.1           # m
+  success_rot_thresh: 0.5           # rad
+  mppi:
+    num_samples: 1024
+    max_iterations: 32
+    horizon: 3.0
+    ctrl_dt: 0.5                    # 2 Hz planning
+    knot_dt: 0.2
+    sim_dt: 0.005                   # 200 Hz
+    first_ctrl_noise_scale: 1.0
+    last_ctrl_noise_scale: 4.0
+    final_noise_scale: 0.01
+    pos_noise_scale: 0.01
+    rot_noise_scale: 0.01
+    joint_noise_scale: 0.1
+    plan_period: 0.5
+  reward:
+    pos_rew_scale: 1.0
+    rot_rew_scale: 0.3
+    base_pos_rew_scale: 0.1
+    base_rot_rew_scale: 0.03
+    joint_rew_scale: 0.01
+    terminal_rew_scale: 10.0
+    penetration_penalty_scale: 3000.0
+    transition_penalty_scale: 0.5
+    contact_threshold: 0.02
+  warmup:
+    num_warmup_steps: 30            # H; set to the horizon length in steps
+    weld_object: true
+    free_hand: true
+  perturb:
+    num_perturb_samples: 4
+    perturb_force_scale: 0.5
+    perturb_torque_scale: 0.5
+    perturb_prob: 0.05
+    perturb_continue_prob: 0.95
+
+sim:
+  mesh_dilation_m: 0.002            # 2 mm (Appendix B)
+  use_coacd: true
+
+deployment:
+  control_hz: 50.0
+  playback_speed: 0.5               # roughly half speed on hardware
+  n_arm_dof: 6                      # UR3e
+  initial_pose_xyzyaw: [0.4, 0.0, 0.1, 0.0]
